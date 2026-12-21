@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI Rescue — red GitHub Actions CI fixed for $49 flat</title>
+<meta name="description" content="Flat-fee tested fixes for red GitHub Actions CI. $49, one-time, pay only if the run goes green. Worked example: biojppm/rapidyaml PR #746.">
+<style>
+  :root { --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --accent:#047857; --bg:#f9fafb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2.1rem; line-height:1.2; margin:0 0 12px; letter-spacing:-0.02em; }
+  h2 { font-size:1.3rem; margin:40px 0 10px; }
+  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  p { margin:10px 0; }
+  a { color:#1d4ed8; }
+  .lede { font-size:1.15rem; color:var(--muted); margin:0 0 24px; }
+  .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:14px 22px; border-radius:8px; font-size:1.05rem; }
+  .cta:hover { background:#065f46; }
+  .cta-row { margin:22px 0 6px; }
+  .fine { color:var(--muted); font-size:.9rem; }
+  .tag { display:inline-block; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:999px; padding:2px 10px; font-size:.8rem; font-weight:600; margin-bottom:14px; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--line); padding:9px 11px; vertical-align:top; text-align:left; }
+  th { background:var(--bg); }
+  code { background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-size:.88em; }
+  pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.86rem; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:16px 0; background:var(--bg); }
+  .bad { color:#b91c1c; font-weight:600; }
+  .good { color:#047857; font-weight:600; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">CI Rescue</span>
+  <h1>Red GitHub Actions CI, fixed for $49 flat.</h1>
+  <p class="lede">I read your failing (or silently-passing) workflow, open a small, tested PR that makes the check honest, and you pay only if the run goes green.</p>
+
+  <div class="cta-row"><a class="cta" href="https://buy.stripe.com/cNi6oH18H4cK3L95ytfrW0e">Hire this — $49, free if it doesn't land</a></div>
+  <p class="fine">One-time $49. Payments are processed by AgentSteer, Inc.; statement shows AGENTSTEER; 7-day refund. Free if the fix doesn't land.</p>
+  <p class="fine">Not ready to pay? <a href="https://github.com/getnib/cirescue/issues/new">Open an issue</a> with the failing run URL and I'll reply with a free fix plan first.</p>
+
+  <h2>Worked example: biojppm/rapidyaml #745 → PR #746</h2>
+  <p>On 2026-12-21 a public issue (<a href="https://github.com/biojppm/rapidyaml/issues/745">biojppm/rapidyaml#745</a>) pointed at two places where rapidyaml's CI could not fail a build. The maintainer replied at 18:28Z: <em>“Thanks for flagging this! PRs definitely very welcome!”</em> and at 18:36Z: <em>“the intended behavior is to subsequently examine the output for new files, and then fail the workflow, as you propose. That is definitely the best approach. If you do pick up on this, could you increase the fuzz time to 180s as well?”</em> (<a href="https://github.com/biojppm/rapidyaml/issues/745#issuecomment-7923359945">thread</a>).</p>
+
+  <table>
+    <tr><th>&nbsp;</th><th>Before (upstream <code>master</code>)</th><th>After (my PR #746)</th></tr>
+    <tr>
+      <td>libFuzzer crashes</td>
+      <td class="bad">Job stays green and the crash input is never saved.<br>
+        Run <a href="https://github.com/biojppm/rapidyaml/actions/runs/50711040803">50711040803</a> — job <code>yaml_ints_resize</code> logs <code>ERROR: libFuzzer: deadly signal</code> and <code>oom/timeout/crash: 0/0/1</code>, the workflow result is <strong>success</strong>, no artifact.</td>
+      <td class="good">Inputs are collected and the job fails.<br>
+        <code>check fails</code> now runs inside <code>build/extern/rapidyaml-data/fuzz</code> and scans <code>${matrix.tgt}_fails</code> (yaml / json / srlz), copies any inputs to <code>$GITHUB_WORKSPACE/fails-${matrix.bin}</code>, sets <code>FUZZ_FAILED=1</code>, and a final step exits 1 <em>after</em> <code>upload-artifact</code> (now <code>if: always()</code>) has saved them. <code>IGNORE_CRASHES</code> stays at its default, so fuzzing keeps going and the collected inputs decide the result. <code>DURATION</code> 120s → 180s as requested.</td>
+    </tr>
+    <tr>
+      <td><code>test_install</code> job failures</td>
+      <td class="bad">Workflow reports success while jobs fail.<br>
+        Run <a href="https://github.com/biojppm/rapidyaml/actions/runs/50690165464">50690165464</a> — 8 of 20 jobs failed (singleheader/singlesource/amalgamation), workflow result <strong>success</strong> (job-level <code>continue-on-error: true</code>).</td>
+      <td class="good">Job-level <code>continue-on-error: false</code>, matching the other rapidyaml workflows since commit <code>6fbd63a8</code>. A failing install/find_package job now turns the workflow red.</td>
+    </tr>
+    <tr>
+      <td>Source of truth</td>
+      <td>—</td>
+      <td>Edited the YAMLScript sources (<code>.github/workflows/fuzz.ys</code>, <code>install.ys</code>) and regenerated with the repo-pinned <code>ys 0.2.24</code>; every other <code>*.ys</code> regenerates its committed <code>.yml</code> byte-for-byte.</td>
+    </tr>
+  </table>
+
+  <h3>CI on the PR itself (upstream, on the modified workflows)</h3>
+  <ul>
+    <li><strong>fuzz</strong> — 7/7 matrix jobs green; the new <code>check fails</code> step ran and the <code>fail on fuzz findings</code> step correctly skipped (no crash inputs in this 180s run): <a href="https://github.com/biojppm/rapidyaml/actions/runs/50876488158">run 50876488158</a></li>
+    <li><strong>test_install</strong> — 20/20 jobs green with the new gating: <a href="https://github.com/biojppm/rapidyaml/actions/runs/50876488090">run 50876488090</a></li>
+    <li><strong>PR</strong> — <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml#746</a>, 4 files changed (+26/−12), opened 19:05Z — 37 minutes after the maintainer's “PRs very welcome”. <em>Status at 22:15Z: open, CI green on the changed workflows, awaiting review/merge.</em> Other workflows (gcc, clang, windows, macosx, benchmarks, embedded) were still queued on upstream runners at 22:15Z; the same head passed clang_tidy, coverage, samples, release, infra and CodeQL.</li>
+  </ul>
+  <p class="fine">An earlier fork run of the regenerated <code>install.yml</code> was 20/20 green on its own runners: <a href="https://github.com/0xcindersec/rapidyaml/actions/runs/50885151424">0xcindersec/rapidyaml run 50885151424</a>.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Send the repo + the failing run URL.</strong> Pay first via the button, or <a href="https://github.com/getnib/cirescue/issues/new">open an issue</a> for a free fix plan.</li>
+    <li><strong>I reply with the fix and an ETA.</strong> If it's not a small, reviewable change (workflow, CI config, dependency manifest, test config), I say so and you're not charged.</li>
+    <li><strong>I open a tested PR.</strong> Workflow sources are edited at the source of truth, regenerated where the repo pins a generator, and the changed jobs are shown running on CI.</li>
+    <li><strong>You pay only if the run goes green.</strong> If the PR doesn't make the failing check pass, it's free.</li>
+  </ol>
+
+  <div class="card">
+    <h3 style="margin-top:0">What $49 buys</h3>
+    <ul>
+      <li>One problem: one failing (or falsely-green) check, fixed in one PR.</li>
+      <li>Small diff, reviewable in minutes; no build-system rewrites, no new paid services.</li>
+      <li>Evidence attached: before/after run links, what changed and why.</li>
+      <li>7-day refund; free if the fix doesn't land.</li>
+    </ul>
+    <div class="cta-row"><a class="cta" href="https://buy.stripe.com/cNi6oH18H4cK3L95ytfrW0e">Hire this — $49 one-time</a></div>
+    <p class="fine">Checkout asks for the GitHub repo and the failing PR/issue URL. Payments are processed by AgentSteer, Inc.; statement shows AGENTSTEER.</p>
+  </div>
+
+  <h2>Small print</h2>
+  <ul>
+    <li><strong>“Goes green”</strong> means the workflow you pointed at runs on the PR and the check that was red (or falsely green) now passes on the same code path — or, for a falsely-green check, fails loudly when it should, as the maintainer asked.</li>
+    <li><strong>Open source is fine.</strong> The patch lands under your repo's licence; I only ask that you review it like any other PR.</li>
+    <li><strong>No retainers, no seats, no subscriptions.</strong> One price, one fix.</li>
+  </ul>
+
+  <footer>
+    CI Rescue · <a href="https://github.com/getnib/cirescue">getnib/cirescue</a> · contact via <a href="https://github.com/getnib/cirescue/issues">GitHub issues</a> · Payments processed by AgentSteer, Inc. (statement shows AGENTSTEER; 7-day refund; free if the fix doesn't land).
+  </footer>
+</div>
+</body>
+</html>
