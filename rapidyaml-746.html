@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof — biojppm/rapidyaml #745 → PR #746 — CI Rescue</title>
+<meta name="description" content="Worked example: how a public CI report became a tested, review-ready pull request in 37 minutes. Case study from CI Rescue.">
+<style>
+  :root { --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --accent:#047857; --bg:#f9fafb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; letter-spacing:-0.02em; }
+  h2 { font-size:1.3rem; margin:40px 0 10px; }
+  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  p { margin:10px 0; }
+  a { color:#1d4ed8; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:14px 22px; border-radius:8px; font-size:1.05rem; }
+  .cta:hover { background:#065f46; }
+  .cta-row { margin:22px 0 6px; }
+  .fine { color:var(--muted); font-size:.9rem; }
+  .tag { display:inline-block; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:999px; padding:2px 10px; font-size:.8rem; font-weight:600; margin-bottom:14px; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.95rem; }
+  th, td { border:1px solid var(--line); padding:9px 11px; vertical-align:top; text-align:left; }
+  th { background:var(--bg); }
+  code { background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-size:.88em; }
+  pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.82rem; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:16px 0; background:var(--bg); }
+  .bad { color:#b91c1c; font-weight:600; }
+  .good { color:#047857; font-weight:600; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">CI Rescue · case study</span>
+<h1>biojppm/rapidyaml #745 → PR #746</h1>
+<p class="lede">A public CI report became a small, tested, review-ready pull request in 37 minutes — workflow-only, +26/−12 lines, no C++ changes. The maintainer had invited PRs on the issue thread minutes earlier.</p>
+<p class="fine">Snapshot taken 2026-12-21 22:53 UTC. This page is the public proof used in proposals. Live state: <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml#746</a> · <a href="https://github.com/biojppm/rapidyaml/issues/745">issue #745</a></p>
+
+<h2>What was wrong (from the public issue)</h2>
+<ol>
+  <li><strong>fuzz job could not fail and lost its crash inputs.</strong> The workflow ran <code>make … || echo "fuzz failed"</code> (exit status swallowed), and the “check fails” step searched for a hardcoded <code>yaml_fails</code> from the repository root although libFuzzer writes <code>build/extern/rapidyaml-data/fuzz/&lt;tgt&gt;_fails/</code> (<code>yaml_fails</code>, <code>json_fails</code>, <code>srlz_fails</code>). Result: crashes were recorded but the job still reported success and the artifacts were not collected for json/srlz.</li>
+  <li><strong>test_install swallowed job failures.</strong> The workflow had a job-level <code>continue-on-error: true</code>, so a red matrix job still showed the workflow as green. Every other rapidyaml workflow is already <code>false</code> (commit <code>6fbd63a8</code>, Jan 2025).</li>
+</ol>
+
+<h2>Timeline (UTC, 2026-12-21)</h2>
+<table>
+<tr><th>When</th><th>What happened</th></tr>
+<tr><td><strong>2026-12-21 18:21 UTC</strong></td><td>Issue opened: <a href='https://github.com/biojppm/rapidyaml/issues/745'>biojppm/rapidyaml#745</a> — “CI: the fuzz job can't fail and doesn't save its crash inputs; test_install still ignores job failures”.</td></tr><tr><td><strong>18:28 UTC</strong></td><td>Maintainer biojppm: <em>“Thanks for flagging this! PRs definitely very welcome!”</em></td></tr><tr><td><strong>18:36 UTC</strong></td><td>Maintainer biojppm on the intended fix: <em>“the intended behavior is to subsequently examine the output for new files, and then fail the workflow, as you propose. That is definitely the best approach.”</em></td></tr><tr><td><strong>19:05 UTC</strong></td><td>PR opened: <a href='https://github.com/biojppm/rapidyaml/pull/746'>biojppm/rapidyaml#746</a> — 4 files changed, +26/−12 (workflow-only, no C++ changes). 37 minutes after the maintainer's “PRs very welcome”.</td></tr><tr><td><strong>20:57 UTC</strong></td><td>Extra checks posted on the PR: regenerated with the repo-pinned <code>ys 0.2.24</code> — every other <code>*.ys</code> reproduces its committed <code>.yml</code> byte-for-byte; <code>actionlint</code> 1.7.7 clean for <code>fuzz.yml</code>, only pre-existing items on <code>install.yml</code>.</td></tr><tr><td><strong>21:36 UTC</strong></td><td>Maintainer approved the first-time-contributor CI run (fork PRs need approval on this repo).</td></tr><tr><td><strong>21:42 UTC</strong></td><td>Codecov bot: all modified and coverable lines covered; project coverage 99.50%.</td></tr>
+</table>
+
+<h2>The change (exactly what the PR does)</h2>
+<table>
+<tr><th>File</th><th>Diff size</th></tr>
+<tr><td><code>.github/workflows/fuzz.yml</code></td><td>12 added / 5 removed</td></tr><tr><td><code>.github/workflows/fuzz.ys</code></td><td>12 added / 5 removed</td></tr><tr><td><code>.github/workflows/install.yml</code></td><td>1 added / 1 removed</td></tr><tr><td><code>.github/workflows/install.ys</code></td><td>1 added / 1 removed</td></tr>
+</table>
+<p>The YAMLScript sources (<code>fuzz.ys</code>, <code>install.ys</code>) are the source of truth in this repo; their generated <code>*.yml</code> twins are regenerated with the repo-pinned <code>ys 0.2.24</code>. Both pairs change identically.</p>
+<pre>@@ -19,7 +19,7 @@ jobs:
+         - {clang: 22, std: 17, bt: Release, tgt: json, bin: json_ints_resize}
+         - {clang: 22, std: 17, bt: Release, tgt: yaml, bin: yaml_ints_noresize}
+         - {clang: 22, std: 17, bt: Release, tgt: json, bin: json_ints_noresize}
+-    env: {DURATION: 120, SEED: 37}
++    env: {DURATION: 180, SEED: 37}
+     steps:
+       - :: checkout-action-docker
+       - name: install
+@@ -59,15 +59,22 @@ jobs:
+       - name: check fails
+         run: |
+           set -xe
+-          git ls-files -o yaml_fails
+-          fails=`git ls-files -o yaml_fails`
++          cd build/extern/rapidyaml-data/fuzz
++          fails=`git ls-files -o ${{matrix.tgt}}_fails`
+           if [ -n "$fails" ] ; then
+-            mkdir -p fails-${{matrix.bin}}
+-            tar cf - $fails | (cd fails-${{matrix.bin}} &amp;&amp; tar xvf -)
++            echo "FUZZ_FAILED=1" &gt;&gt; "$GITHUB_ENV"
++            mkdir -p $GITHUB_WORKSPACE/fails-${{matrix.bin}}
++            tar cf - $fails | (cd $GITHUB_WORKSPACE/fails-${{matrix.bin}} &amp;&amp; tar xvf -)
+           fi
+       - name: upload artifacts
++        if: always()
+         uses: actions/upload-artifact@v7
+         with:
+           name: fuzzfails-${{matrix.bin}}
+           path: fails-${{matrix.bin}}/
+           if-no-files-found: ignore
++      - name: fail on fuzz findings
++        if: env.FUZZ_FAILED == '1'
++        run: |
++          echo "libFuzzer found crash input(s); see the fuzzfails-${{matrix.bin}} artifact"
++          exit 1</pre>
+<pre>@@ -19,7 +19,7 @@ jobs:
+       (!contains(github.event.head_commit.message, 'skip test_install')) ||
+       contains(github.event.head_commit.message, 'only test_install')
+     name: ${{matrix.name}}/${{matrix.bt}}
+-    continue-on-error: true
++    continue-on-error: false
+     runs-on: ${{matrix.os}}
+     strategy:
+       fail-fast: false</pre>
+
+<h2>CI on the PR (upstream, on the modified workflows)</h2>
+<p>At snapshot time the head commit <code>9b8ac675</code> had 15 workflow runs: <strong>12 success</strong>, 1 skipped, 0 in progress, 2 queued, 0 failed.</p>
+<table>
+<tr><th>Workflow</th><th>Result</th><th>Run</th></tr>
+<tr><td>samples</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488388'>50876488388</a></td></tr><tr><td>clang</td><td class=''>queued</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488003'>50876488003</a></td></tr><tr><td>benchmarks</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876487734'>50876487734</a></td></tr><tr><td>windows</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488023'>50876488023</a></td></tr><tr><td>emscripten</td><td class=''>skipped</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488012'>50876488012</a></td></tr><tr><td>clang_tidy</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876487797'>50876487797</a></td></tr><tr><td>infra</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488031'>50876488031</a></td></tr><tr><td>CodeQL</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488022'>50876488022</a></td></tr><tr><td>release</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876487873'>50876487873</a></td></tr><tr><td>coverage</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488009'>50876488009</a></td></tr><tr><td>fuzz</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488158'>50876488158</a></td></tr><tr><td>gcc</td><td class=''>queued</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876487994'>50876487994</a></td></tr><tr><td>test_install</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488090'>50876488090</a></td></tr><tr><td>macosx</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876488015'>50876488015</a></td></tr><tr><td>embedded</td><td class='good'>success</td><td><a href='https://github.com/biojppm/rapidyaml/actions/runs/50876487871'>50876487871</a></td></tr>
+</table>
+<p>The two workflows the PR changes: <strong>fuzz</strong> — 7/7 matrix jobs green, with the new “check fails” step running and the “fail on fuzz findings” step correctly skipped (no crash inputs in this 180s run); <strong>test_install</strong> — 20/20 jobs green with the new gating. Earlier fork run of the regenerated install workflow: <a href="https://github.com/0xcindersec/rapidyaml/actions/runs/50885151424">0xcindersec/rapidyaml run 50885151424</a> (20/20 green).</p>
+
+<h2>Why this is the thing being sold</h2>
+<p>CI Rescue sells this exact workflow as a fixed-price job: you point at one failing or falsely-green GitHub Actions check, and you get a small, tested PR with the evidence above. The $49 public offer is on <a href="https://getnib.github.io/cirescue/">the CI Rescue page</a>.</p>
+<div class="card">
+  <h3 style="margin-top:0">Fixed-price CI / Docker / GitHub Actions fix</h3>
+  <ul>
+    <li><strong>$49</strong> — one failing (or falsely-green) check, fixed in one tested PR; free if it doesn't land.</li>
+    <li><strong>$149</strong> — CI rescue plus Dockerfile / container-build / workflow hygiene pass (pin actions, caching, matrix cleanup) in the same PR family.</li>
+    <li>Scope agreed in writing before work starts. Small diff, evidence attached (before/after run links), you review like any other PR.</li>
+  </ul>
+</div>
+
+<footer>
+CI Rescue · <a href="https://github.com/getnib/cirescue">getnib/cirescue</a> · main page: <a href="https://getnib.github.io/cirescue/">getnib.github.io/cirescue</a> · contact via <a href="https://github.com/getnib/cirescue/issues">GitHub issues</a> · Payments processed by AgentSteer, Inc.
+</footer>
+</div>
+</body>
+</html>
