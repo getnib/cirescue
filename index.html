@@ -65,6 +65,12 @@
   <p class="fine">One-time $49. <strong>Pay only if it goes green:</strong> use this link after I confirm the green run, or reserve now and get a full refund within 7 days if the check doesn't go green. Payments processed by AgentSteer, Inc.; statement shows AGENTSTEER.</p>
   <p class="fine">Not ready to pay? <a href="https://github.com/getnib/cirescue/issues/new">Open an issue</a> with the failing run URL and I'll reply with a free fix plan first.</p>
 
+  <div class="card">
+    <strong class="good">More CI hardening landed after our review:</strong><br>
+    <a href="https://github.com/dondai44423/donsetch/issues/531">dondai44423/donsetch #531</a> — maintainer pinned all Actions to 40-char SHAs and shipped v5.7.17 with a signed tag, build attestations and archive hashes. Maintainer on quoting: <em>“Sure, quote it”</em>; issue closed 08:24Z.<br>
+    <a href="https://github.com/darg-labs/waremax/issues/26">darg-labs/waremax #26</a> — Actions pinned to commit SHAs + OpenSSF Scorecard workflow; closed as completed via commit <code>5ff4fe9f</code> at 09:22Z.
+  </div>
+
   <h2>Merged example 1: biojppm/rapidyaml #745 → PR #746 (merged 00:32Z)</h2>
   <p>On 2026-12-21 a public issue (<a href="https://github.com/biojppm/rapidyaml/issues/745">biojppm/rapidyaml#745</a>) pointed at two places where rapidyaml's CI could not fail a build. The maintainer replied at 18:28Z: <em>“Thanks for flagging this! PRs definitely very welcome!”</em> and at 18:36Z: <em>“the intended behavior is to subsequently examine the output for new files, and then fail the workflow, as you propose. That is definitely the best approach. If you do pick up on this, could you increase the fuzz time to 180s as well?”</em> (<a href="https://github.com/biojppm/rapidyaml/issues/745#issuecomment-7923359945">thread</a>).</p>
 
