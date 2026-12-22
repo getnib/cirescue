@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CI Rescue — red GitHub Actions CI fixed for $49 flat</title>
-<meta name="description" content="Four CI Rescue PRs merged upstream (nexus-q #332, rapidyaml #746, ennoia #6, podval-gradle #76). Flat-fee tested fixes for red GitHub Actions CI: $49, one-time, pay only if the run goes green.">
+<meta name="description" content="Five CI Rescue PRs merged upstream (nexus-q #332, rapidyaml #746, ennoia #6, podval-gradle #76, jakarta-data-tck-ee-runner #57). Flat-fee tested fixes for red GitHub Actions CI: $49, one-time, pay only if the run goes green.">
 <style>
   :root { --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --accent:#047857; --bg:#f9fafb; }
   * { box-sizing:border-box; }
@@ -42,12 +42,18 @@
     <strong>Maintainer testimonial:</strong> “0xcindersec proposed a focused, dependency-free solution, implemented it in a small PR, and addressed the review details carefully. The documentation link checker was merged with GitHub Actions green.”<br>
     <span class="fine">— Manuel Echepares, maintainer of NEXUS-Q (nexus-q PR #332, merged 2026-12-22 00:08Z)</span>
   </blockquote>
+  <blockquote style="border-left:4px solid #a7f3d0;margin:18px 0 20px;padding:10px 16px;background:#f0fdf4;border-radius:0 8px 8px 0;color:#111827">
+    <strong>Maintainer testimonial:</strong> “Your contribution establishes a reproducible CI baseline across all three Jakarta Data TCK runner modules, while preserving local runtime behavior and providing independent regression testing for our reporting tools.”<br>
+    <span class="fine">— mhnuk2007, maintainer of jakarta-data-tck-ee-runner (PR #57, merged 2026-12-22 05:38Z; quote approved 05:22Z)</span>
+  </blockquote>
 
   <div class="card" style="margin:0 0 22px;border-color:#a7f3d0;background:#ecfdf5">
-    <strong class="good">Four PRs merged upstream in the first ~5 hours (free help, no charge):</strong>
+    <strong class="good">Five PRs merged upstream in the first ~6 hours (free help, no charge):</strong>
     <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml #746</a> (merged 00:32Z, “All good! Thanks for the report and PR!”),
-    <a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q #332</a> (merged 00:08Z, all checks green) and
-    <a href="https://github.com/hilalhibrizii/ennoia/pull/6">hilalhibrizii/ennoia #6</a> (merged 02:43Z, issue #3 closed: “Resolved via #6 — thanks again @0xcindersec!”). <a href="https://github.com/dubinsky/podval-gradle/pull/76">dubinsky/podval-gradle #76</a> (merged 04:02Z).
+    <a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q #332</a> (merged 00:08Z, all checks green),
+    <a href="https://github.com/hilalhibrizii/ennoia/pull/6">hilalhibrizii/ennoia #6</a> (merged 02:43Z, issue #3 closed: “Resolved via #6 — thanks again @0xcindersec!”),
+    <a href="https://github.com/dubinsky/podval-gradle/pull/76">dubinsky/podval-gradle #76</a> (merged 04:02Z) and
+    <a href="https://github.com/mhnuk2007/jakarta-data-tck-ee-runner/pull/57">mhnuk2007/jakarta-data-tck-ee-runner #57</a> (merged 05:38Z, reproducible CI baseline across all three TCK runner modules).
   </div>
 
   <div class="cta-row"><a class="cta" href="https://buy.stripe.com/cNi6oH18H4cK3L95ytfrW0e">Reserve a $49 fix — refunded if it doesn't go green</a></div>
@@ -127,6 +133,7 @@
     <li><a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q #332</a> — merged 2026-12-22 00:08:43Z by lecodev-26 (merge <code>f0a7afd8</code>); dependency-free relative-link checker + pinned workflow, 5/5 checks green. Maintainer: <em>“proposed a focused, dependency-free solution, implemented it in a small PR, and addressed the review details carefully.”</em></li>
     <li><a href="https://github.com/hilalhibrizii/ennoia/pull/6">hilalhibrizii/ennoia #6</a> — merged 2026-12-22 02:43:46Z by hilalhibrizii (merge <code>6624893</code>); Tauri release workflow (pinned, draft release, token-only) + Ubuntu Rust tests; CI green. Maintainer: <em>“everything looks super clean”</em>; issue #3 closed: <em>“Resolved via #6 — thanks again @0xcindersec!”</em></li>
     <li><a href="https://github.com/dubinsky/podval-gradle/pull/76">dubinsky/podval-gradle #76</a> — merged 2026-12-22 04:02:57Z by dubinsky (merge <code>508f4bd1</code>); hardened CI permissions, SHA-pinned third-party actions and Gradle inputs; issue #46 closed as completed via #76.</li>
+    <li><a href="https://github.com/mhnuk2007/jakarta-data-tck-ee-runner/pull/57">mhnuk2007/jakarta-data-tck-ee-runner #57</a> — merged 2026-12-22 05:38:10Z by mhnuk2007 (merge <code>276668e5</code>); adds a reproducible CI baseline across all three Jakarta Data TCK runner modules (Temurin 21 reactor test-compile + independent Python regression tests for the reporting tools) while preserving local runtime behavior. Maintainer: <em>“Your contribution establishes a reproducible CI baseline across all three Jakarta Data TCK runner modules, while preserving local runtime behavior and providing independent regression testing for our reporting tools.”</em> <a href="https://github.com/mhnuk2007/jakarta-data-tck-ee-runner/issues/13#issuecomment-7938817295">$49 flat-fix offer posted post-merge</a>.</li>
   </ul>
 
   <div class="card">
