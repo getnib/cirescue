@@ -1,0 +1,46 @@
+name: CI fix request ($49 — refunded if it doesn't go green)
+description: Tell me the repo, the failing run and what access you can give. I reply with a plan and ETA.
+title: "[CI fix] <repo> — <failing check>"
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repo URL
+      placeholder: https://github.com/owner/name
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: Failing workflow run URL (or workflow file + job name)
+      placeholder: https://github.com/owner/name/actions/runs/123456789
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: What access can you give?
+      options:
+        - Fork PR (public repo)
+        - Collaborator invite (private repo, read access)
+        - Send a patch / diff
+    validations:
+      required: true
+  - type: textarea
+    id: green
+    attributes:
+      label: What should "green" mean?
+      description: Which check must pass (or which falsely-green check must start failing)?
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else (optional)
+      description: Constraints, deadlines, links to maintainer requests. Do not paste secrets or tokens.
+  - type: checkboxes
+    id: paid
+    attributes:
+      label: Payment
+      options:
+        - label: I reserved the $49 fix (refunded within 7 days if the check doesn't go green) — or I'm opening this for a free fix plan first, both fine
