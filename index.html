@@ -44,9 +44,10 @@
   </blockquote>
 
   <div class="card" style="margin:0 0 22px;border-color:#a7f3d0;background:#ecfdf5">
-    <strong class="good">Two PRs merged upstream in 25 minutes:</strong>
-    <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml #746</a> (merged 00:32Z, “All good! Thanks for the report and PR!”) and
-    <a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q #332</a> (merged 00:08Z, all checks green).
+    <strong class="good">Three PRs merged upstream in the first 4.5 hours (free help, no charge):</strong>
+    <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml #746</a> (merged 00:32Z, “All good! Thanks for the report and PR!”),
+    <a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q #332</a> (merged 00:08Z, all checks green) and
+    <a href="https://github.com/hilalhibrizii/ennoia/pull/6">hilalhibrizii/ennoia #6</a> (merged 02:43Z, issue #3 closed: “Resolved via #6 — thanks again @0xcindersec!”).
   </div>
 
   <div class="cta-row"><a class="cta" href="https://buy.stripe.com/cNi6oH18H4cK3L95ytfrW0e">Hire this — $49, free if it doesn't land</a></div>
@@ -104,6 +105,21 @@
     <span class="fine">— Manuel Echepares, maintainer of NEXUS-Q (merge commit <code>f0a7afd8</code>)</span>
   </blockquote>
   <p class="fine">Two days from first message to merged in CI: this one was free help on a help-wanted issue; the $49 service is for teams that want a failing check fixed without waiting on volunteer time.</p>
+
+  <h2>Merged example 3: hilalhibrizii/ennoia #3 → PR #6 (merged 02:43Z)</h2>
+  <p>Offer posted at 22:22Z on the maintainer's “good first issue”: add Linux and macOS desktop builds to a Tauri app's GitHub Actions. Accepted 00:48Z — “your plan sounds great — pinning <code>tauri-apps/tauri-action</code> by commit SHA and adding <code>cargo test</code> on Ubuntu to <code>ci.yml</code> are both very welcome” — with one constraint: releases must stay offline-first, no required cloud secrets.</p>
+  <table>
+    <tr><th>Time (UTC)</th><th>Event</th></tr>
+    <tr><td>22:22Z 21 Dec</td><td>Offer posted on <a href="https://github.com/hilalhibrizii/ennoia/issues/3">ennoia#3</a> (no link, no price).</td></tr>
+    <tr><td>00:48Z 22 Dec</td><td>Accepted; names kept as-is (<code>Ennoia</code>, <code>com.ennoia.workspace</code>, <code>bundle.targets: "all"</code>).</td></tr>
+    <tr><td>02:18Z</td><td>PR <a href="https://github.com/hilalhibrizii/ennoia/pull/6">hilalhibrizii/ennoia#6</a> opened (+91/−2): new <code>release.yml</code> on <code>v*</code> tags + <code>workflow_dispatch</code>, matrix <code>ubuntu-22.04</code> / <code>macos-latest</code> / <code>windows-latest</code>, <code>tauri-apps/tauri-action</code> pinned by SHA, bundles attached to a draft release, only the automatic <code>GITHUB_TOKEN</code>; plus a <code>ubuntu-latest</code> leg on the <code>rust-backend</code> job in <code>ci.yml</code>.</td></tr>
+    <tr><td>02:39Z</td><td>Maintainer reviewed: “verified the pinned action SHAs — everything looks super clean, and keeping <code>releaseDraft: true</code> with <code>ubuntu-22.04</code> for broader glibc compatibility is a great touch.”</td></tr>
+    <tr><td>02:43Z</td><td class="good"><strong>Merged</strong> 02:43:46Z (merge commit <code>6624893</code>) after CI went green; issue #3 closed as completed: “Resolved via #6 — thanks again @0xcindersec!”</td></tr>
+  </table>
+  <blockquote style="border-left:4px solid #a7f3d0;margin:16px 0;padding:8px 16px;color:#111827">
+    “Reviewed the workflows and verified the pinned action SHAs — everything looks super clean, and keeping <code>releaseDraft: true</code> with <code>ubuntu-22.04</code> for broader glibc compatibility is a great touch.”<br>
+    <span class="fine">— hilalhibrizii, maintainer of Ennoia (PR #6, merged 2026-12-22 02:43Z)</span>
+  </blockquote>
 
   <h2>How it works</h2>
   <ol>
