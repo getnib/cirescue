@@ -1,198 +1,51 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CI Rescue — red GitHub Actions CI fixed for $49 flat</title>
-<meta name="description" content="Six CI Rescue PRs merged upstream (nexus-q #332, rapidyaml #746, ennoia #6, podval-gradle #76, jakarta-data-tck-ee-runner #57, gfs #39). Flat-fee tested fixes for red GitHub Actions CI: $49, one-time, pay only if the run goes green.">
-<style>
-  :root { --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --accent:#047857; --bg:#f9fafb; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
-  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
-  h1 { font-size:2.1rem; line-height:1.2; margin:0 0 12px; letter-spacing:-0.02em; }
-  h2 { font-size:1.3rem; margin:40px 0 10px; }
-  h3 { font-size:1.05rem; margin:24px 0 6px; }
-  p { margin:10px 0; }
-  a { color:#1d4ed8; }
-  .lede { font-size:1.15rem; color:var(--muted); margin:0 0 24px; }
-  .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:14px 22px; border-radius:8px; font-size:1.05rem; }
-  .cta:hover { background:#065f46; }
-  .cta-row { margin:22px 0 6px; }
-  .fine { color:var(--muted); font-size:.9rem; }
-  .tag { display:inline-block; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:999px; padding:2px 10px; font-size:.8rem; font-weight:600; margin-bottom:14px; }
-  table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.95rem; }
-  th, td { border:1px solid var(--line); padding:9px 11px; vertical-align:top; text-align:left; }
-  th { background:var(--bg); }
-  code { background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-size:.88em; }
-  pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.86rem; }
-  .card { border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:16px 0; background:var(--bg); }
-  .bad { color:#b91c1c; font-weight:600; }
-  .good { color:#047857; font-weight:600; }
-  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
-</style>
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CI Rescue — $49 flat CI fix</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:820px;margin:32px auto;padding:0 18px;color:#111}h1{font-size:30px;margin:0 0 6px}h2{font-size:20px;margin:26px 0 8px}.status{background:#fff3cd;border:1px solid #e0b400;padding:12px 14px;border-radius:8px;margin:16px 0}.test{background:#eef4ff;border:1px solid #9bb8ff;padding:12px 14px;border-radius:8px}.muted{color:#555;font-size:14px}code{background:#f2f2f2;padding:1px 4px;border-radius:4px}.cta{display:inline-block;background:#0b5fff;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:8px;margin:10px 0}a{color:#0645ad}li{margin:4px 0}</style></head>
 <body>
-<div class="wrap">
+<h1>CI Rescue — a $49 flat CI fix</h1>
+<p><strong>One failing (or falsely-green) GitHub Actions check, fixed in one small tested PR. You pay only after the green run.</strong></p>
 
-  <span class="tag">CI Rescue</span>
-  <h1>Red GitHub Actions CI, fixed for $49 flat.</h1>
-  <p class="lede">I read your failing (or silently-passing) workflow, open a small, tested PR that makes the check honest, and you pay only if the run goes green.</p>
-  <blockquote style="border-left:4px solid #a7f3d0;margin:18px 0 20px;padding:10px 16px;background:#f0fdf4;border-radius:0 8px 8px 0;color:#111827">
-    <strong>Maintainer testimonial:</strong> “0xcindersec proposed a focused, dependency-free solution, implemented it in a small PR, and addressed the review details carefully. The documentation link checker was merged with GitHub Actions green.”<br>
-    <span class="fine">— Manuel Echepares, maintainer of NEXUS-Q (nexus-q PR #332, merged 2026-12-22 00:08Z)</span>
-  </blockquote>
-  <blockquote style="border-left:4px solid #a7f3d0;margin:18px 0 20px;padding:10px 16px;background:#f0fdf4;border-radius:0 8px 8px 0;color:#111827">
-    <strong>Maintainer testimonial:</strong> “Your contribution establishes a reproducible CI baseline across all three Jakarta Data TCK runner modules, while preserving local runtime behavior and providing independent regression testing for our reporting tools.”<br>
-    <span class="fine">— mhnuk2007, maintainer of jakarta-data-tck-ee-runner (PR #57, merged 2026-12-22 05:38Z; quote approved 05:22Z)</span>
-  </blockquote>
-  <blockquote style="border-left:4px solid #a7f3d0;margin:18px 0 20px;padding:10px 16px;background:#f0fdf4;border-radius:0 8px 8px 0;color:#111827">
-    <strong>Maintainer testimonial:</strong> “I checked that the pinned SHAs match the official v7.0.1 / v7.1.0 tags and that the gofmt step fails on an unformatted file, then ran gofmt, vet and go test -race locally. The first CI run on main is green. Good work!”<br>
-    <span class="fine">— Lord-OfShadows, maintainer of gfs (PR #39, merged 2026-12-22 09:05Z)</span>
-  </blockquote>
+<div class="status"><strong>PAUSED for live payments.</strong> The live $49 payment link is OFF. Legal seller identity is <strong>PENDING</strong> (Stripe account address and legal seller details must be confirmed before any live charge). No live payment is accepted today. The TEST MODE link below is for a no-real-charge checkout rehearsal only.</div>
 
-  <div class="card" style="margin:0 0 22px;border-color:#a7f3d0;background:#ecfdf5">
-    <strong class="good">Six PRs merged upstream in the first ~9 hours (free help, no charge):</strong>
-    <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml #746</a> (merged 00:32Z, “All good! Thanks for the report and PR!”),
-    <a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q #332</a> (merged 00:08Z, all checks green),
-    <a href="https://github.com/hilalhibrizii/ennoia/pull/6">hilalhibrizii/ennoia #6</a> (merged 02:43Z, issue #3 closed: “Resolved via #6 — thanks again @0xcindersec!”),
-    <a href="https://github.com/dubinsky/podval-gradle/pull/76">dubinsky/podval-gradle #76</a> (merged 04:02Z),
-    <a href="https://github.com/mhnuk2007/jakarta-data-tck-ee-runner/pull/57">mhnuk2007/jakarta-data-tck-ee-runner #57</a> (merged 05:38Z, reproducible CI baseline across all three TCK runner modules) and
-    <a href="https://github.com/Lord-OfShadows/gfs/pull/39">Lord-OfShadows/gfs #39</a> (merged 09:05Z, gofmt + go vet + go test -race CI workflow; first CI run on main green).
-  </div>
+<h2>Price</h2>
+<p><strong>$49 one-time</strong> per fix. No subscriptions, retainers or seats.</p>
 
-  <p class="fine"><strong>Case study:</strong> <a href="https://dev.to/0xcindersec/three-red-ci-workflows-fixed-and-merged-in-one-morning-with-the-maintainers-own-words-154o">Three red CI workflows fixed and merged in one morning</a> — the three PRs, maintainer quotes and what changed.</p>
+<h2>Scope — what the $49 fix covers</h2>
+<ul>
+<li><strong>In scope:</strong> one failing or falsely-green GitHub Actions workflow/job, fixed in one small, reviewable PR — workflow/CI config, dependency manifest, or test-configuration change. Includes diagnosis, the patch and written evidence (before/after run links, what changed and why).</li>
+<li><strong>Not in scope:</strong> product refactors/features, build-system rewrites, new paid services/cloud accounts, secret handling, or large rewrites. If it is not a small reviewable fix, I say so before work starts and you pay nothing.</li>
+</ul>
 
-  <div class="cta-row"><a class="cta" href="https://buy.stripe.com/cNi6oH18H4cK3L95ytfrW0e">Reserve a $49 fix — refunded if it doesn't go green</a></div>
-  <p class="fine">One-time $49. <strong>Pay only if it goes green:</strong> use this link after I confirm the green run, or reserve now and get a full refund within 7 days if the check doesn't go green. Payments processed by AgentSteer, Inc.; statement shows AGENTSTEER.</p>
-  <p class="fine">Not ready to pay? <a href="https://github.com/getnib/cirescue/issues/new">Open an issue</a> with the failing run URL and I'll reply with a free fix plan first.</p>
+<h2>Turnaround</h2>
+<ul>
+<li>Free fix plan within <strong>1 business day</strong> of intake.</li>
+<li>For accepted small fixes, a tested PR is usually opened within <strong>2 business days</strong> after repo access and a reproducible failing run are available.</li>
+<li>Maintainer review and CI queue time are outside my control. If I cannot deliver in that window, I tell you and you pay nothing.</li>
+</ul>
 
-  <div class="card">
-    <strong class="good">More CI hardening landed after our review:</strong><br>
-    <a href="https://github.com/dondai44423/donsetch/issues/531">dondai44423/donsetch #531</a> — maintainer pinned all Actions to 40-char SHAs and shipped v5.7.17 with a signed tag, build attestations and archive hashes. Maintainer on quoting: <em>“Sure, quote it”</em>; issue closed 08:24Z.<br>
-    <a href="https://github.com/darg-labs/waremax/issues/26">darg-labs/waremax #26</a> — Actions pinned to commit SHAs + OpenSSF Scorecard workflow; closed as completed via commit <code>5ff4fe9f</code> at 09:22Z.
-  </div>
+<h2>Refund terms</h2>
+<ul>
+<li><strong>Pay after green run</strong> (recommended): you pay only once the agreed check passes on the PR.</li>
+<li>If you pay before the green run and the agreed check does not go green, you get a <strong>full refund within 7 days</strong>.</li>
+<li>If I do not open the PR or cannot deliver the fix, it is <strong>$0 / full refund</strong>. Refunds go to the original payment method.</li>
+</ul>
 
-  <h2>Merged example 1: biojppm/rapidyaml #745 → PR #746 (merged 00:32Z)</h2>
-  <p>On 2026-12-21 a public issue (<a href="https://github.com/biojppm/rapidyaml/issues/745">biojppm/rapidyaml#745</a>) pointed at two places where rapidyaml's CI could not fail a build. The maintainer replied at 18:28Z: <em>“Thanks for flagging this! PRs definitely very welcome!”</em> and at 18:36Z: <em>“the intended behavior is to subsequently examine the output for new files, and then fail the workflow, as you propose. That is definitely the best approach. If you do pick up on this, could you increase the fuzz time to 180s as well?”</em> (<a href="https://github.com/biojppm/rapidyaml/issues/745#issuecomment-7923359945">thread</a>).</p>
+<h2>Delivery — tested PR, pay after green run</h2>
+<ol>
+<li>Open an intake issue at <a href="https://github.com/getnib/cirescue/issues/new">github.com/getnib/cirescue/issues/new</a> with the repo URL, failing run URL, expected result and what “green” means.</li>
+<li>Public repos need no access. For private repos, invite <code>0xcindersec</code> as a read-only collaborator; access can be revoked after the PR.</li>
+<li>I confirm scope and ETA, then open a tested PR with evidence: before/after run links and what changed.</li>
+<li>After the agreed check is green on the PR, pay the one-time $49. If it cannot go green, $0.</li>
+</ol>
 
-  <table>
-    <tr><th>&nbsp;</th><th>Before (upstream <code>master</code>)</th><th>After (my PR #746)</th></tr>
-    <tr>
-      <td>libFuzzer crashes</td>
-      <td class="bad">Job stays green and the crash input is never saved.<br>
-        Run <a href="https://github.com/biojppm/rapidyaml/actions/runs/50711040803">50711040803</a> — job <code>yaml_ints_resize</code> logs <code>ERROR: libFuzzer: deadly signal</code> and <code>oom/timeout/crash: 0/0/1</code>, the workflow result is <strong>success</strong>, no artifact.</td>
-      <td class="good">Inputs are collected and the job fails.<br>
-        <code>check fails</code> now runs inside <code>build/extern/rapidyaml-data/fuzz</code> and scans <code>${matrix.tgt}_fails</code> (yaml / json / srlz), copies any inputs to <code>$GITHUB_WORKSPACE/fails-${matrix.bin}</code>, sets <code>FUZZ_FAILED=1</code>, and a final step exits 1 <em>after</em> <code>upload-artifact</code> (now <code>if: always()</code>) has saved them. <code>IGNORE_CRASHES</code> stays at its default, so fuzzing keeps going and the collected inputs decide the result. <code>DURATION</code> 120s → 180s as requested.</td>
-    </tr>
-    <tr>
-      <td><code>test_install</code> job failures</td>
-      <td class="bad">Workflow reports success while jobs fail.<br>
-        Run <a href="https://github.com/biojppm/rapidyaml/actions/runs/50690165464">50690165464</a> — 8 of 20 jobs failed (singleheader/singlesource/amalgamation), workflow result <strong>success</strong> (job-level <code>continue-on-error: true</code>).</td>
-      <td class="good">Job-level <code>continue-on-error: false</code>, matching the other rapidyaml workflows since commit <code>6fbd63a8</code>. A failing install/find_package job now turns the workflow red.</td>
-    </tr>
-    <tr>
-      <td>Source of truth</td>
-      <td>—</td>
-      <td>Edited the YAMLScript sources (<code>.github/workflows/fuzz.ys</code>, <code>install.ys</code>) and regenerated with the repo-pinned <code>ys 0.2.24</code>; every other <code>*.ys</code> regenerates its committed <code>.yml</code> byte-for-byte.</td>
-    </tr>
-  </table>
+<h2>Legal seller</h2>
+<p><strong>PENDING</strong> — legal seller identity and Stripe account address must be confirmed by the owner before any live payment link is activated or any charge is accepted. No live payment is being accepted today.</p>
 
-  <h3>CI on the PR itself (upstream, on the modified workflows)</h3>
-  <ul>
-    <li><strong>fuzz</strong> — 7/7 matrix jobs green; the new <code>check fails</code> step ran and the <code>fail on fuzz findings</code> step correctly skipped (no crash inputs in this 180s run): <a href="https://github.com/biojppm/rapidyaml/actions/runs/50876488158">run 50876488158</a></li>
-    <li><strong>test_install</strong> — 20/20 jobs green with the new gating: <a href="https://github.com/biojppm/rapidyaml/actions/runs/50876488090">run 50876488090</a></li>
-    <li><strong>PR</strong> — <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml#746</a>, 4 files changed (+26/−12), opened 19:05Z — 37 minutes after the maintainer's “PRs very welcome”. <span class="good"><strong>Merged 2026-12-22 00:32:55Z</strong> by biojppm (“All good! Thanks for the report and PR!”, merge commit <code>b3774197</code>) — 15 workflows finished, 14 success, 1 skipped, 0 failures.</span> The same head passed fuzz (7/7), test_install (20/20), gcc, clang, windows, macosx, clang_tidy, coverage, benchmarks, embedded, samples, release, infra and CodeQL (emscripten is skipped by its own path filter).</li>
-  </ul>
-  <p class="fine">An earlier fork run of the regenerated <code>install.yml</code> was 20/20 green on its own runners: <a href="https://github.com/0xcindersec/rapidyaml/actions/runs/50885151424">0xcindersec/rapidyaml run 50885151424</a>.</p>
+<h2>TEST MODE rehearsal checkout (no real charge)</h2>
+<div class="test"><p><strong>Sandbox only — no real money.</strong> This link opens Stripe TEST MODE checkout for the same $49 price and terms: scope, turnaround, refund, delivery (tested PR, pay after green run). Use test card <code>4242 4242 4242 4242</code>. Live link remains OFF.</p>
+<p><a class="cta" href="https://buy.stripe.com/test_7sY7sL5oX38GbdB6CxfrW00">Open Stripe TEST MODE $49 checkout</a></p>
+<p class="muted">Test link: https://buy.stripe.com/test_7sY7sL5oX38GbdB6CxfrW00 · Test mode only; no live charge; no outreach.</p></div>
 
-  <p><strong>Full case study</strong> (timeline, exact diff, CI table on the PR): <a href="rapidyaml-746.html">rapidyaml #745 → PR #746 proof page</a>.</p>
-
-  <h2>Merged example 2: lecodev-26/nexus-q #214 → PR #332 (merged 00:08Z)</h2>
-  <p>Posted on the maintainer's open “help wanted / ci” issue at 22:22Z on 21 Dec, with a concrete plan and no links: a dependency-free Python checker for relative Markdown links in <code>README.md</code>, <code>CONTRIBUTING.md</code>, <code>SUPPORT.md</code> and <code>docs/user/**</code>, wired into its own pinned workflow.</p>
-  <table>
-    <tr><th>Time (UTC)</th><th>Event</th></tr>
-    <tr><td>22:22Z 21 Dec</td><td>Offer posted on <a href="https://github.com/lecodev-26/nexus-q/issues/214">nexus-q#214</a> (no link, no price).</td></tr>
-    <tr><td>22:32Z</td><td>Maintainer: “great proposal. Please go ahead with a small PR using the Python standard-library script…”</td></tr>
-    <tr><td>22:43Z</td><td>PR <a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q#332</a> opened: <code>scripts/check_doc_links.py</code>, 5 fixture tests, <code>.github/workflows/docs-links.yml</code>.</td></tr>
-    <tr><td>22:53Z</td><td>Reviewed and approved; maintainer asked for two small fixes in the same PR (real <code>Path.resolve()</code>/<code>relative_to</code> containment instead of a <code>..</code> string prefix; balanced parentheses in link destinations).</td></tr>
-    <tr><td>23:24Z</td><td>Both fixed and a fixture added; <code>Docs link check</code> workflow green.</td></tr>
-    <tr><td>00:08Z 22 Dec</td><td class="good"><strong>Merged</strong> — Docs link check, Cargo Audit and NEXUS-Q Fast CI all green on the reviewed head (<code>75539cb9</code>); new <code>main</code> <code>f0a7afd8</code>.</td></tr>
-  </table>
-  <blockquote style="border-left:4px solid #a7f3d0;margin:16px 0;padding:8px 16px;color:#111827">
-    “0xcindersec proposed a focused, dependency-free solution, implemented it in a small PR, and addressed the review details carefully. The documentation link checker was merged with GitHub Actions green.”<br>
-    <span class="fine">— Manuel Echepares, maintainer of NEXUS-Q (merge commit <code>f0a7afd8</code>)</span>
-  </blockquote>
-  <p class="fine">Two days from first message to merged in CI: this one was free help on a help-wanted issue; the $49 service is for teams that want a failing check fixed without waiting on volunteer time.</p>
-
-  <h2>Merged example 3: hilalhibrizii/ennoia #3 → PR #6 (merged 02:43Z)</h2>
-  <p>Offer posted at 22:22Z on the maintainer's “good first issue”: add Linux and macOS desktop builds to a Tauri app's GitHub Actions. Accepted 00:48Z — “your plan sounds great — pinning <code>tauri-apps/tauri-action</code> by commit SHA and adding <code>cargo test</code> on Ubuntu to <code>ci.yml</code> are both very welcome” — with one constraint: releases must stay offline-first, no required cloud secrets.</p>
-  <table>
-    <tr><th>Time (UTC)</th><th>Event</th></tr>
-    <tr><td>22:22Z 21 Dec</td><td>Offer posted on <a href="https://github.com/hilalhibrizii/ennoia/issues/3">ennoia#3</a> (no link, no price).</td></tr>
-    <tr><td>00:48Z 22 Dec</td><td>Accepted; names kept as-is (<code>Ennoia</code>, <code>com.ennoia.workspace</code>, <code>bundle.targets: "all"</code>).</td></tr>
-    <tr><td>02:18Z</td><td>PR <a href="https://github.com/hilalhibrizii/ennoia/pull/6">hilalhibrizii/ennoia#6</a> opened (+91/−2): new <code>release.yml</code> on <code>v*</code> tags + <code>workflow_dispatch</code>, matrix <code>ubuntu-22.04</code> / <code>macos-latest</code> / <code>windows-latest</code>, <code>tauri-apps/tauri-action</code> pinned by SHA, bundles attached to a draft release, only the automatic <code>GITHUB_TOKEN</code>; plus a <code>ubuntu-latest</code> leg on the <code>rust-backend</code> job in <code>ci.yml</code>.</td></tr>
-    <tr><td>02:39Z</td><td>Maintainer reviewed: “verified the pinned action SHAs — everything looks super clean, and keeping <code>releaseDraft: true</code> with <code>ubuntu-22.04</code> for broader glibc compatibility is a great touch.”</td></tr>
-    <tr><td>02:43Z</td><td class="good"><strong>Merged</strong> 02:43:46Z (merge commit <code>6624893</code>) after CI went green; issue #3 closed as completed: “Resolved via #6 — thanks again @0xcindersec!”</td></tr>
-  </table>
-  <blockquote style="border-left:4px solid #a7f3d0;margin:16px 0;padding:8px 16px;color:#111827">
-    “Reviewed the workflows and verified the pinned action SHAs — everything looks super clean, and keeping <code>releaseDraft: true</code> with <code>ubuntu-22.04</code> for broader glibc compatibility is a great touch.”<br>
-    <span class="fine">— hilalhibrizii, maintainer of Ennoia (PR #6, merged 2026-12-22 02:43Z)</span>
-  </blockquote>
-
-  <h2>Recent merged fixes</h2>
-  <ul>
-    <li><a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml #746</a> — merged 2026-12-22 00:32:55Z by biojppm (merge <code>b3774197</code>); workflow-only fix so fuzz crashes fail the job and <code>test_install</code> failures turn CI red. Maintainer: <em>“All good! Thanks for the report and PR!”</em></li>
-    <li><a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q #332</a> — merged 2026-12-22 00:08:43Z by lecodev-26 (merge <code>f0a7afd8</code>); dependency-free relative-link checker + pinned workflow, 5/5 checks green. Maintainer: <em>“proposed a focused, dependency-free solution, implemented it in a small PR, and addressed the review details carefully.”</em></li>
-    <li><a href="https://github.com/hilalhibrizii/ennoia/pull/6">hilalhibrizii/ennoia #6</a> — merged 2026-12-22 02:43:46Z by hilalhibrizii (merge <code>6624893</code>); Tauri release workflow (pinned, draft release, token-only) + Ubuntu Rust tests; CI green. Maintainer: <em>“everything looks super clean”</em>; issue #3 closed: <em>“Resolved via #6 — thanks again @0xcindersec!”</em></li>
-    <li><a href="https://github.com/dubinsky/podval-gradle/pull/76">dubinsky/podval-gradle #76</a> — merged 2026-12-22 04:02:57Z by dubinsky (merge <code>508f4bd1</code>); hardened CI permissions, SHA-pinned third-party actions and Gradle inputs; issue #46 closed as completed via #76.</li>
-    <li><a href="https://github.com/mhnuk2007/jakarta-data-tck-ee-runner/pull/57">mhnuk2007/jakarta-data-tck-ee-runner #57</a> — merged 2026-12-22 05:38:10Z by mhnuk2007 (merge <code>276668e5</code>); adds a reproducible CI baseline across all three Jakarta Data TCK runner modules (Temurin 21 reactor test-compile + independent Python regression tests for the reporting tools) while preserving local runtime behavior. Maintainer: <em>“Your contribution establishes a reproducible CI baseline across all three Jakarta Data TCK runner modules, while preserving local runtime behavior and providing independent regression testing for our reporting tools.”</em> <a href="https://github.com/mhnuk2007/jakarta-data-tck-ee-runner/issues/13#issuecomment-7938817295">$49 flat-fix offer posted post-merge</a>.</li>
-    <li><a href="https://github.com/Lord-OfShadows/gfs/pull/39">Lord-OfShadows/gfs #39</a> — merged 2026-12-22 09:05:25Z by Lord-OfShadows (merge <code>b4e17bd9</code>); adds <code>.github/workflows/ci.yml</code> running <code>gofmt -l .</code>, <code>go vet ./...</code> and <code>go test -race ./...</code> with SHA-pinned checkout/setup-go and Go from <code>go.mod</code>, plus CONTRIBUTING.md note that PRs must pass CI. Maintainer: <em>“I checked that the pinned SHAs match the official v7.0.1 / v7.1.0 tags and that the gofmt step fails on an unformatted file, then ran gofmt, vet and go test -race locally. The first CI run on main is green. Good work!”</em></li>
-  </ul>
-
-  <div class="card">
-    <h2 style="margin-top:0">Start a $49 fix — what I need</h2>
-    <ol>
-      <li><strong>Repo URL</strong> (e.g. <code>github.com/org/repo</code>).</li>
-      <li><strong>Failing run link</strong> (the Actions run URL) or the workflow file + failing job name, plus what you expected to happen.</li>
-      <li><strong>Access needed:</strong> public repos need nothing. For private repos, invite <code>0xcindersec</code> as a collaborator with read access to the repo (or send a fine-grained read token); I never ask for secrets in email/chat and access can be revoked after the PR.</li>
-    </ol>
-    <p class="fine"><strong>Scope limit:</strong> one failing (or falsely-green) GitHub Actions workflow/job, fixed in one small reviewable PR (workflow/CI config, dependency manifest, test config). No product refactors, no new paid services or cloud accounts. If it isn’t a small reviewable fix, I tell you before charging and you pay nothing.</p>
-    <p class="fine"><strong>Refund line:</strong> if the check doesn’t go green, it’s $0 — pay after the green run, or pay now and get a full refund within 7 days.</p>
-    <p class="fine">Prefer a form? <a href="https://github.com/getnib/cirescue/issues/new?template=ci-fix-request.yml">Open the intake issue</a> — repo URL, failing run link, access, and what “green” means.</p>
-    <div class="cta-row"><a class="cta" href="https://buy.stripe.com/cNi6oH18H4cK3L95ytfrW0e">Reserve a $49 fix — refunded if it doesn't go green</a></div>
-  </div>
-
-  <h2>How it works</h2>
-  <ol>
-    <li><strong>Send the repo + the failing run URL.</strong> Pay first via the button, or <a href="https://github.com/getnib/cirescue/issues/new">open an issue</a> for a free fix plan.</li>
-    <li><strong>I reply with the fix and an ETA.</strong> If it's not a small, reviewable change (workflow, CI config, dependency manifest, test config), I say so and you're not charged.</li>
-    <li><strong>I open a tested PR.</strong> Workflow sources are edited at the source of truth, regenerated where the repo pins a generator, and the changed jobs are shown running on CI.</li>
-    <li><strong>You pay only if the run goes green.</strong> If the PR doesn't make the failing check pass, it's free.</li>
-  </ol>
-
-  <div class="card">
-    <h3 style="margin-top:0">What $49 buys</h3>
-    <ul>
-      <li>One problem: one failing (or falsely-green) check, fixed in one PR.</li>
-      <li>Small diff, reviewable in minutes; no build-system rewrites, no new paid services.</li>
-      <li>Evidence attached: before/after run links, what changed and why.</li>
-      <li>7-day refund; free if the fix doesn't land.</li>
-    </ul>
-    <div class="cta-row"><a class="cta" href="https://buy.stripe.com/cNi6oH18H4cK3L95ytfrW0e">Reserve a $49 fix — refunded if it doesn't go green</a></div>
-    <p class="fine">Checkout asks for the GitHub repo and the failing PR/issue URL. Payments are processed by AgentSteer, Inc.; statement shows AGENTSTEER.</p>
-  </div>
-
-  <h2>Small print</h2>
-  <ul>
-    <li><strong>“Goes green”</strong> means the workflow you pointed at runs on the PR and the check that was red (or falsely green) now passes on the same code path — or, for a falsely-green check, fails loudly when it should, as the maintainer asked.</li>
-    <li><strong>Open source is fine.</strong> The patch lands under your repo's licence; I only ask that you review it like any other PR.</li>
-    <li><strong>No retainers, no seats, no subscriptions.</strong> One price, one fix.</li>
-  </ul>
-
-  <footer>
-    CI Rescue · <a href="https://github.com/getnib/cirescue">getnib/cirescue</a> · contact via <a href="https://github.com/getnib/cirescue/issues">GitHub issues</a> · Payments processed by AgentSteer, Inc. (statement shows AGENTSTEER; 7-day refund; free if the fix doesn't land).
-  </footer>
-</div>
-</body>
-</html>
+<p class="muted">CI Rescue · <a href="https://github.com/getnib/cirescue">github.com/getnib/cirescue</a> · <a href="https://getnib.github.io/cirescue/">getnib.github.io/cirescue</a></p>
+</body></html>
