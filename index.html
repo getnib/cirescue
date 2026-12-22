@@ -72,11 +72,24 @@
   <ul>
     <li><strong>fuzz</strong> — 7/7 matrix jobs green; the new <code>check fails</code> step ran and the <code>fail on fuzz findings</code> step correctly skipped (no crash inputs in this 180s run): <a href="https://github.com/biojppm/rapidyaml/actions/runs/50876488158">run 50876488158</a></li>
     <li><strong>test_install</strong> — 20/20 jobs green with the new gating: <a href="https://github.com/biojppm/rapidyaml/actions/runs/50876488090">run 50876488090</a></li>
-    <li><strong>PR</strong> — <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml#746</a>, 4 files changed (+26/−12), opened 19:05Z — 37 minutes after the maintainer's “PRs very welcome”. <em>Status at 22:15Z: open, CI green on the changed workflows, awaiting review/merge.</em> Other workflows (gcc, clang, windows, macosx, benchmarks, embedded) were still queued on upstream runners at 22:15Z; the same head passed clang_tidy, coverage, samples, release, infra and CodeQL.</li>
+    <li><strong>PR</strong> — <a href="https://github.com/biojppm/rapidyaml/pull/746">biojppm/rapidyaml#746</a>, 4 files changed (+26/−12), opened 19:05Z — 37 minutes after the maintainer's “PRs very welcome”. <em>Status at 00:25Z (22 Dec): open, all 15 workflows finished — 14 success, 1 skipped, 0 failures — awaiting review/merge.</em> The same head passed fuzz (7/7), test_install (20/20), gcc, clang, windows, macosx, clang_tidy, coverage, benchmarks, embedded, samples, release, infra and CodeQL (emscripten is skipped by its own path filter).</li>
   </ul>
   <p class="fine">An earlier fork run of the regenerated <code>install.yml</code> was 20/20 green on its own runners: <a href="https://github.com/0xcindersec/rapidyaml/actions/runs/50885151424">0xcindersec/rapidyaml run 50885151424</a>.</p>
 
   <p><strong>Full case study</strong> (timeline, exact diff, CI table on the PR): <a href="rapidyaml-746.html">rapidyaml #745 → PR #746 proof page</a>.</p>
+
+  <h2>Second merged example: lecodev-26/nexus-q #214 → PR #332</h2>
+  <p>Posted on the maintainer's open “help wanted / ci” issue at 22:22Z on 21 Dec, with a concrete plan and no links: a dependency-free Python checker for relative Markdown links in <code>README.md</code>, <code>CONTRIBUTING.md</code>, <code>SUPPORT.md</code> and <code>docs/user/**</code>, wired into its own pinned workflow.</p>
+  <table>
+    <tr><th>Time (UTC)</th><th>Event</th></tr>
+    <tr><td>22:22Z 21 Dec</td><td>Offer posted on <a href="https://github.com/lecodev-26/nexus-q/issues/214">nexus-q#214</a> (no link, no price).</td></tr>
+    <tr><td>22:32Z</td><td>Maintainer: “great proposal. Please go ahead with a small PR using the Python standard-library script…”</td></tr>
+    <tr><td>22:43Z</td><td>PR <a href="https://github.com/lecodev-26/nexus-q/pull/332">lecodev-26/nexus-q#332</a> opened: <code>scripts/check_doc_links.py</code>, 5 fixture tests, <code>.github/workflows/docs-links.yml</code>.</td></tr>
+    <tr><td>22:53Z</td><td>Reviewed and approved; maintainer asked for two small fixes in the same PR (real <code>Path.resolve()</code>/<code>relative_to</code> containment instead of a <code>..</code> string prefix; balanced parentheses in link destinations).</td></tr>
+    <tr><td>23:24Z</td><td>Both fixed and a fixture added; <code>Docs link check</code> workflow green.</td></tr>
+    <tr><td>00:08Z 22 Dec</td><td class="good"><strong>Merged</strong> — Docs link check, Cargo Audit and NEXUS-Q Fast CI all green on the reviewed head (<code>75539cb9</code>); new <code>main</code> <code>f0a7afd8</code>.</td></tr>
+  </table>
+  <p class="fine">Two days from first message to merged in CI: this one was free help on a help-wanted issue; the $49 service is for teams that want a failing check fixed without waiting on volunteer time.</p>
 
   <h2>How it works</h2>
   <ol>
