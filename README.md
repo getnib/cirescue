@@ -1,1 +1,1 @@
-CI Rescue is not for sale yet. See https://cirescue.moxyard.com/
+This project is closed. Nothing is for sale.
